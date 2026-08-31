@@ -58,7 +58,7 @@
 				var heightCompensation = parseInt($textarea.css('border-top-width')) + parseInt($textarea.css('padding-top')) + parseInt($textarea.css('padding-bottom')) + parseInt($textarea.css('border-bottom-width'));
 				var textareaHeight = parseInt($textarea.css('height'), 10);
 				var lineHeight = parseInt($textarea.css('line-height'), 10) || parseInt($textarea.css('font-size'), 10);
-				var minheight = lineHeight * 2 > textareaHeight ? lineHeight * 2 : textareaHeight;
+				var minheight = textareaHeight;
 				var maxheight = parseInt($textarea.css('max-height'), 10) > -1 ? parseInt($textarea.css('max-height'), 10) : Number.MAX_VALUE;
 
 				function updateHeight() {
@@ -71,7 +71,7 @@
 				function setHeightAndOverflow(){
 					var cloneHeight = $clone.height();
 					var overflow = 'hidden';
-					var height = hasBoxModel ? cloneHeight + lineHeight + heightCompensation : cloneHeight + lineHeight;
+					var height = hasBoxModel ? cloneHeight + heightCompensation : cloneHeight;
 					if (height > maxheight) {
 						height = maxheight;
 						overflow = 'auto';
